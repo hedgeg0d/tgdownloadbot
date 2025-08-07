@@ -20,6 +20,11 @@ A Telegram bot that downloads YouTube videos and sends them directly to your cha
 - ⚡ Asynchronous request processing
 - 🛡️ Input validation and error handling
 
+## ⭐ Screenshot
+
+<img width="662" height="683" alt="image" src="https://github.com/user-attachments/assets/d1f5d356-16c0-405f-ac70-4e13fddbfb1e" />
+
+
 ## 🚀 Quick Start
 
 ### Prerequisites

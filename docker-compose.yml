@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+    youtube-bot:
+        build: .
+        container_name: youtube-download-bot
+        restart: unless-stopped
+        environment:
+            - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+            - COOKIE_FILE=${COOKIE_FILE:-}
+        volumes:
+            # Mount cookies directory if you have cookies.txt file
+            - ./cookies:/app/cookies:ro
+            # Temporary files directory
+            - ./temp:/app/temp
+        networks:
+            - bot-network
+        mem_limit: 1g
+        cpu_limit: "1.0"
+        logging:
+            driver: "json-file"
+            options:
+                max-size: "10m"
+                max-file: "3"
+
+networks:
+    bot-network:
+        driver: bridge
+
+volumes:
+    temp-storage:
+        driver: local
+    cookies-storage:
+        driver: local
